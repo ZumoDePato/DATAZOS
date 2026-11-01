@@ -13,6 +13,26 @@ Cada vez que se sube algo a `main`, GitHub Actions compila la APK sola:
 
 Para instalarla en Android, abre el archivo y permite instalar apps de origen desconocido cuando te lo pida.
 
+## Actualizaciones (igual que StreakNote)
+
+La app comprueba al abrirse, y cada 15 minutos al volver a ella, un `version.json` que está en Google Drive:
+
+```json
+{ "latest": 3, "latest_name": "2.1", "min": 1, "apk_url": "enlace de Drive del APK" }
+```
+
+- `latest` mayor que la versión instalada (`versionCode`): sale un **aviso de versión nueva** con botón de descarga.
+- `min` mayor que la versión instalada: sale una **pantalla obligatoria** que bloquea el juego hasta actualizar.
+- Cambios pequeños: subversión (2.1.1). Salto de número solo con funciones nuevas.
+
+**Publicar una versión nueva:**
+1. Sube `versionCode` (+1) y `versionName` en `android/app/build.gradle` y haz push. GitHub compila la APK.
+2. Baja `TitoTrompeta.apk` de *Releases* y súbela a Drive encima de la anterior (*Administrar versiones*), para que el enlace no cambie.
+3. Edita el `version.json` de Drive (también con *Administrar versiones*): pon `latest` y `latest_name` nuevos y, si quieres forzarla, sube `min`.
+
+El enlace del `version.json` va en `VERSION_URL`, dentro de `android/app/build.gradle`. Tiene que ser de descarga directa y público:
+`https://drive.google.com/uc?export=download&id=ID_DEL_ARCHIVO`
+
 ## Estructura
 
 | Carpeta | Qué hay |
