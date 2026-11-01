@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a0f5a"/><stop offset=".6" stop-color="#1c0b33"/><stop offset="1" stop-color="#120820"/></linearGradient>
+    <linearGradient id="tx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff8a12"/></linearGradient>
+  </defs>
+  <rect width="1024" height="500" fill="url(#bg)"/>
+  <g opacity=".08" fill="#fff"><circle cx="900" cy="80" r="160"/><circle cx="120" cy="460" r="200"/></g>
+  <image href="icon.png" x="56" y="80" width="340" height="340"/>
+  <g font-family="Lilita One, Arial Black, sans-serif" text-anchor="start">
+    <text x="440" y="215" font-size="104" fill="#7a2a00" transform="translate(0 10)">TITO</text>
+    <text x="440" y="215" font-size="104" fill="url(#tx)" stroke="#2a1050" stroke-width="5" paint-order="stroke">TITO</text>
+    <text x="440" y="320" font-size="104" fill="#7a2a00" transform="translate(0 10)">TROMPETA</text>
+    <text x="440" y="320" font-size="104" fill="url(#tx)" stroke="#2a1050" stroke-width="5" paint-order="stroke">TROMPETA</text>
+    <text x="446" y="378" font-size="38" fill="#fff" letter-spacing="3">VS LOS MINIPIRATAS</text>
+  </g>
+</svg>
