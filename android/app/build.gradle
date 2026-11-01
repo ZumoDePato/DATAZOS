@@ -10,8 +10,8 @@ android {
         applicationId 'com.zumodepato.fumone'
         minSdk 24
         targetSdk 34
-        versionCode 4
-        versionName '3.0'
+        versionCode 5
+        versionName '4.0'
 
         // Enlace PÚBLICO de descarga directa del version.json en Drive (como en StreakNote).
         // Formato: https://drive.google.com/uc?export=download&id=ID_DEL_ARCHIVO
