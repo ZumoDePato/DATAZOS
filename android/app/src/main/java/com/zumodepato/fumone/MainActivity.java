@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void openUrl(String url) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { }
         }
-        @JavascriptInterface public void checkUpdate() { runOnUiThread(() -> checkUpdate(true)); }
+        @JavascriptInterface public void checkUpdate() { runOnUiThread(() -> MainActivity.this.checkUpdate(true)); }
     }
 
     /** Igual que StreakNote: lee {latest, latest_name, min, apk_url} y se lo pasa al juego. Cada 15 min como mucho. */

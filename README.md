@@ -1,6 +1,6 @@
-<p align="center"><img src="logo/logo-wide.png" alt="Tito Trompeta vs los Minipiratas" width="720"></p>
+<p align="center"><img src="logo/logo-wide.png" alt="Xixonencos" width="720"></p>
 
-# Tito Trompeta vs los Minipiratas
+# Xixonencos — Tito Trompeta vs los Minipiratas
 
 Juego 3D de acción para el móvil, en horizontal. Eres un trompetista aventurero que acaba con minipiratas a base de notas musicales, con mejoras locas para la trompeta, poderes, jefes cada 3 niveles y niveles infinitos.
 
@@ -8,7 +8,7 @@ Juego 3D de acción para el móvil, en horizontal. Eres un trompetista aventurer
 
 Cada vez que se sube algo a `main`, GitHub Actions compila la APK sola:
 
-- **Releases → "Tito Trompeta (última versión)" → `TitoTrompeta.apk`**
+- **Releases → "Xixonencos (última versión)" → `Xixonencos.apk`**
 - O en la pestaña **Actions**, dentro de la última ejecución, en *Artifacts*.
 
 Para instalarla en Android, abre el archivo y permite instalar apps de origen desconocido cuando te lo pida.
@@ -27,7 +27,7 @@ La app comprueba al abrirse, y cada 15 minutos al volver a ella, un `version.jso
 
 **Publicar una versión nueva:**
 1. Sube `versionCode` (+1) y `versionName` en `android/app/build.gradle` y haz push. GitHub compila la APK.
-2. Baja `TitoTrompeta.apk` de *Releases* y súbela a Drive encima de la anterior (*Administrar versiones*), para que el enlace no cambie.
+2. Baja `Xixonencos.apk` de *Releases* y súbela a Drive encima de la anterior (*Administrar versiones*), para que el enlace no cambie.
 3. Edita el `version.json` de Drive (también con *Administrar versiones*): pon `latest` y `latest_name` nuevos y, si quieres forzarla, sube `min`.
 
 El enlace del `version.json` va en `VERSION_URL`, dentro de `android/app/build.gradle`. Tiene que ser de descarga directa y público:

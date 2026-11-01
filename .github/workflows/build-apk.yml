@@ -28,20 +28,20 @@ jobs:
         run: gradle assembleDebug --no-daemon
 
       - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk TitoTrompeta.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Xixonencos.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: TitoTrompeta-apk
-          path: TitoTrompeta.apk
+          name: Xixonencos-apk
+          path: Xixonencos.apk
 
       - name: Publicar en Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Tito Trompeta (última versión)
+          name: Xixonencos (última versión)
           body: |
             APK compilada automáticamente desde `main`.
             Descárgala desde el móvil Android y ábrela para instalar (permite "instalar apps de origen desconocido").
-          files: TitoTrompeta.apk
+          files: Xixonencos.apk
           make_latest: true
