@@ -1,4 +1,4 @@
-# Madrid Curioso
+# Datazo
 
 App web minimalista: mira dónde estás en Madrid y qué día es, y te suelta datos curiosos del sitio (historia, arte, música y curiosidades).
 

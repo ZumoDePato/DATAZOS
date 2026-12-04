@@ -2,25 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Madrid Curioso</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>Datazo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: minimal, curious, local — a pocket companion while walking.
-   IDEA: the blue-and-white tiled street plaques of old Madrid.
-   PICTURE: the place you're in, set as a ceramic azulejo plaque.
-   COLOUR and TYPE: white, ink, cobalt tile blue, Madrid crimson accent; Archivo + Inter.
-   LAYOUT: one column, plaque on top, fact card, quiet controls below. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1117);--ink:light-dark(#14161c,#eef0f4);--mut:light-dark(#5d6270,#a3a9b6);--line:light-dark(#e6e8ee,#262b36);--tile:#1f4fa8;--tile2:#173c82;--red:#c8102e;--card:light-dark(#f6f7fa,#161a23)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.ttl{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
-button,input{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 48px}
+/* VOICE: friendly, minimal, a mate telling you something cool on the street.
+   IDEA: a comic speech bubble — Madrid talks to you.
+   PICTURE: one big rounded bubble with the datazo inside.
+   COLOUR and TYPE: white or deep night, ink, Madrid red accent; Nunito, rounded and big.
+   LAYOUT: logo, where/when line, bubble, one big button; settings and place in bottom sheets. */
+:root{--bg:#fff;--ink:#16161d;--mut:#6b6e7a;--line:#ececf1;--soft:#f5f5f8;--red:#e4002b}
+:root.dark{--bg:#101116;--ink:#f3f3f6;--mut:#9a9dab;--line:#262833;--soft:#1a1b23}
+@media (prefers-color-scheme:dark){:root.auto{--bg:#101116;--ink:#f3f3f6;--mut:#9a9dab;--line:#262833;--soft:#1a1b23}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 18px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -28,66 +29,97 @@ button{cursor:pointer}
 <div class="wrap">
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.brand{font-family:Archivo;font-weight:800;font-size:20px}.brand b{color:var(--red)}
-.date{color:var(--mut);font-size:14px}
-.plaque{position:relative;background:#fbfbf8;border-radius:14px;padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px -18px rgba(20,40,90,.55)}
-.plaque .in{border:3px solid var(--tile);border-radius:8px;padding:clamp(18px,5vw,30px) 18px;text-align:center;background:
- linear-gradient(90deg,transparent 49.6%,rgba(31,79,168,.08) 49.6% 50.4%,transparent 50.4%),#fbfbf8;min-height:170px;display:grid;place-content:center;gap:8px}
-.plaque .pre{color:var(--tile);font-size:13px;font-weight:600}
-.plaque .ttl{color:var(--tile2);font-size:clamp(30px,8vw,48px)}
-.plaque .dist{color:var(--tile);font-size:14px}
-.plaque svg{position:absolute;width:26px;height:26px;top:16px}
-.plaque .l{left:16px}.plaque .r{right:16px;transform:scaleX(-1)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;font-size:40px;letter-spacing:-.02em;line-height:1;margin:0}
+.logo span{color:var(--red)}
+.ico{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+.where{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+.where .lab{color:var(--mut);font-size:16px;font-weight:700}
+.where .pl{font-size:28px;font-weight:900;line-height:1.1;text-wrap:balance}
+.where .dt{color:var(--mut);font-size:16px;font-weight:700;margin-top:4px}
+.chg{align-self:flex-start;margin-top:10px;border:0;background:none;color:var(--red);font-weight:800;font-size:16px;padding:8px 0;min-height:44px}
 </style>
-<header class="top"><div class="brand">Madrid <b>Curioso</b></div><div class="date" id="date"></div></header>
-<section class="plaque" aria-live="polite">
- <svg class="l" viewBox="0 0 26 26"><path d="M13 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8102e"/></svg>
- <svg class="r" viewBox="0 0 26 26"><path d="M13 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8102e"/></svg>
- <div class="in"><div class="pre" id="pre">Buscando dónde estás…</div><div class="ttl" id="place">Madrid</div><div class="dist" id="dist"></div></div>
+<header class="top"><h1 class="logo">Datazo<span>.</span></h1>
+ <button class="ico" id="openSet" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+</header>
+<section class="where" aria-live="polite">
+ <div class="lab" id="lab">Buscando dónde estás…</div>
+ <div class="pl" id="place">Madrid</div>
+ <div class="dt" id="date"></div>
+ <button class="chg" id="openPick">Cambiar sitio</button>
 </section>
 
 <style>
-.fact{margin-top:18px;background:var(--card);border-radius:14px;padding:22px 20px}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--red);color:#fff}
-.tag.Historia{background:#7a4b1d}.tag.Arte{background:#7b2a7a}.tag.Música{background:var(--red)}.tag.Curioso{background:var(--tile)}.tag.Hoy{background:#0d7a5f}
-.fact p{font-size:18px;line-height:1.5;margin:12px 0 0}
-.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}
-.count{color:var(--mut);font-size:13px;margin-top:10px}
-.today{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
-.today p{margin:8px 0 0}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0 8px}
+.bub{position:relative;border:3px solid var(--ink);border-radius:32px;padding:26px 24px 28px;background:var(--bg);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.bub::after,.bub::before{content:"";position:absolute;left:44px;width:0;height:0;border-style:solid}
+.bub::before{bottom:-26px;border-width:26px 26px 0 0;border-color:var(--ink) transparent transparent}
+.bub::after{bottom:-19px;left:47px;border-width:20px 20px 0 0;border-color:var(--bg) transparent transparent}
+.cat{display:inline-block;font-size:15px;font-weight:900;color:var(--red)}
+.txt{font-size:clamp(23px,6.2vw,28px);line-height:1.35;font-weight:800;margin:8px 0 0;text-wrap:pretty}
+.bub.empty .txt{font-size:22px}
+.bub .alt{margin-top:14px;border:0;background:var(--soft);border-radius:99px;padding:0 18px;min-height:44px;font-weight:800;font-size:16px}
+.who{margin:34px 0 0 22px;color:var(--mut);font-size:15px;font-weight:700}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 </style>
-<section class="fact" id="factBox">
- <span class="tag" id="tag">Curioso</span>
- <p id="fact">Activa la ubicación o elige un sitio para empezar.</p>
- <div class="acts"><button class="btn pri" id="next">Otro dato</button><button class="btn" id="copy">Copiar</button></div>
- <div class="count" id="count"></div>
-</section>
-<section class="today" id="todayBox" hidden><span class="tag Hoy">Hoy en Madrid</span><p id="today"></p></section>
+<main class="stage">
+ <div class="bub" id="bub"><span class="cat" id="cat"></span><p class="txt" id="txt">Un segundo, que miro dónde estás…</p></div>
+ <div class="who" id="who"></div>
+</main>
 
 <style>
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pick{margin-top:22px}
-.pick h2{font-size:20px;margin-bottom:10px}
-.row{display:flex;gap:8px}
-.row input{flex:1;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
-.list{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
-.list button{width:100%;text-align:left;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:0 4px}
-.list small{color:var(--mut);white-space:nowrap}
-.note{color:var(--mut);font-size:13px;margin-top:18px}
+.go{width:100%;min-height:64px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:900;font-size:21px;margin-top:8px}
+.go:active{transform:scale(.98)}.go:disabled{opacity:.3}
+.today{margin-top:14px;text-align:center;color:var(--mut);font-size:15px;font-weight:700}
+.today b{color:var(--ink)}
 </style>
-<div class="filters" role="group" aria-label="Tipo de dato" id="filters"></div>
-<section class="pick">
- <h2>¿Dónde estás?</h2>
- <div class="row"><input id="q" type="search" placeholder="Busca un sitio: Sol, Retiro, Prado…" autocomplete="off"><button class="btn" id="gps" aria-label="Usar mi ubicación">📍</button></div>
- <ul class="list" id="list"></ul>
-</section>
-<p class="note" id="note"></p>
+<button class="go" id="next">Otro datazo</button>
+<div class="today" id="today" hidden></div>
 </div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:9;display:none}
+.sheet.on{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet .pan{position:absolute;left:0;right:0;bottom:0;max-height:86dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:14px 20px max(24px,env(safe-area-inset-bottom));animation:up .25s ease-out;max-width:560px;margin:0 auto}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.pan h2{font-size:26px;font-weight:900;margin:0 0 16px;line-height:1.1}
+.grp{margin-bottom:22px}
+.grp .t{font-weight:900;font-size:17px;margin-bottom:8px;display:flex;justify-content:space-between}
+.grp .t output{color:var(--red)}
+.grp .h{color:var(--mut);font-size:15px;font-weight:700;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:16px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.done{width:100%;min-height:54px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:900;font-size:18px}
+.srch{width:100%;min-height:52px;font-size:17px;border:2px solid var(--line);border-radius:99px;padding:0 20px;background:var(--soft);outline:none}
+.srch:focus{border-color:var(--ink)}
+.gps{width:100%;min-height:52px;margin:10px 0 6px;border:0;border-radius:99px;background:var(--red);color:#fff;font-weight:900;font-size:17px}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list button{width:100%;min-height:58px;border:0;border-bottom:1px solid var(--line);background:none;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:800;font-size:18px;padding:0 4px}
+.list small{color:var(--mut);font-weight:700;font-size:15px;white-space:nowrap}
+.msg{color:var(--mut);font-size:15px;font-weight:700;margin:6px 4px}
+</style>
+<div class="sheet" id="setSheet" role="dialog" aria-label="Ajustes"><div class="dim" data-close></div><div class="pan">
+ <div class="grab"></div><h2>Ajustes</h2>
+ <div class="grp"><div class="t">Radio de búsqueda <output id="radOut"></output></div>
+  <input type="range" id="rad" min="0.2" max="5" step="0.1" aria-label="Radio en kilómetros">
+  <div class="h">Si no hay ningún sitio con datazos dentro de este radio, te lo digo.</div></div>
+ <div class="grp"><div class="t">Tipo de datazo</div><div class="seg" id="cats"></div></div>
+ <div class="grp"><div class="t">Modo</div><div class="seg" id="modes"></div></div>
+ <button class="done" data-close>Listo</button>
+</div></div>
+
+<div class="sheet" id="pickSheet" role="dialog" aria-label="Cambiar sitio"><div class="dim" data-close></div><div class="pan">
+ <div class="grab"></div><h2>¿Dónde estás?</h2>
+ <input class="srch" id="q" type="search" placeholder="Sol, Retiro, Prado…" autocomplete="off">
+ <button class="gps" id="gps">Usar mi ubicación</button>
+ <p class="msg" id="note"></p>
+ <ul class="list" id="list"></ul>
+</div></div>
 
 <script>
 {
@@ -153,7 +185,7 @@ const P=[
 {n:"Las Ventas",lat:40.4321,lon:-3.6633,f:[
 ["Música","Los Beatles tocaron aquí el 2 de julio de 1965. Fue su único concierto en Madrid y la plaza no se llenó."],
 ["Historia","Es una de las plazas de toros más grandes del mundo y su estilo es neomudéjar, con ladrillo y azulejo."]]},
-{n:"Palacio de Cristal y Velázquez",lat:40.4118,lon:-3.6822,f:[
+{n:"Palacio de Cristal",lat:40.4118,lon:-3.6822,f:[
 ["Arte","El Palacio de Cristal, de Ricardo Velázquez Bosco, hoy expone arte contemporáneo del Reina Sofía, gratis."],
 ["Curioso","Tiene delante un estanque con cipreses de los pantanos que parecen salir directamente del agua."]]},
 {n:"Catedral de la Almudena",lat:40.4157,lon:-3.7146,f:[
@@ -180,69 +212,97 @@ const P=[
 {n:"Matadero",lat:40.3919,lon:-3.6977,f:[
 ["Historia","Fue el matadero y mercado de ganados de Madrid desde 1911 hasta 1996. Ahora es un centro cultural con naves de arte, cine y teatro."]]}
 ];
-const D={"01-06":"Día de Reyes: la Cabalgata recorre el centro la tarde antes, el 5 de enero.","05-02":"Tal día como hoy, en 1808, Madrid se levantó contra las tropas de Napoleón. Por eso es fiesta en la Comunidad.","05-15":"San Isidro, patrón de Madrid: chulapos, rosquillas y verbena en la pradera junto al Manzanares.","07-02":"El 2 de julio de 1965 los Beatles tocaron en Las Ventas, su único concierto en Madrid.","08-15":"La Virgen de la Paloma: la verbena más castiza de agosto, en La Latina.","10-17":"El 17 de octubre de 1919 se inauguró el Metro de Madrid, entre Sol y Cuatro Caminos.","11-09":"La Almudena, patrona de Madrid: hay misa en la Plaza Mayor y es fiesta en la ciudad.","11-19":"El 19 de noviembre de 1819 abrió sus puertas el Museo del Prado.","12-24":"En Nochebuena de 1734 ardió el Alcázar. Sobre sus restos se construyó el Palacio Real.","12-31":"Esta noche, campanadas en el reloj de la Casa de Correos, en Sol. Se televisan desde 1962."};
-const M={12:"En diciembre la Plaza Mayor monta su mercado de Navidad, una tradición que viene del siglo XIX.",1:"En enero el roscón sigue en los escaparates hasta que pasan los Reyes.",5:"Mayo es el mes de San Isidro: chotis, chulapos y verbenas por toda la ciudad.",8:"En agosto, las verbenas de San Cayetano, San Lorenzo y La Paloma llenan Lavapiés y La Latina."};
-const CATS=["Todo","Historia","Arte","Música","Curioso"];
+const D={"01-06":"Día de Reyes: la Cabalgata recorre el centro la tarde antes, el 5 de enero.","05-02":"Tal día como hoy, en 1808, Madrid se levantó contra las tropas de Napoleón.","05-15":"San Isidro, patrón de Madrid: chulapos, rosquillas y verbena en la pradera.","07-02":"Un 2 de julio de 1965 los Beatles tocaron en Las Ventas.","08-15":"La Virgen de la Paloma: la verbena más castiza de agosto, en La Latina.","10-17":"Un 17 de octubre de 1919 se inauguró el Metro de Madrid.","11-09":"La Almudena, patrona de Madrid.","11-19":"Un 19 de noviembre de 1819 abrió el Museo del Prado.","12-24":"En Nochebuena de 1734 ardió el Alcázar; sobre sus restos se hizo el Palacio Real.","12-31":"Esta noche, campanadas en el reloj de Sol. Se televisan desde 1962."};
+const M={12:"En diciembre la Plaza Mayor monta su mercado de Navidad, una tradición del siglo XIX.",1:"El roscón sigue en los escaparates hasta que pasan los Reyes.",5:"Mayo es el mes de San Isidro: chotis, chulapos y verbenas.",8:"En agosto, las verbenas de San Cayetano, San Lorenzo y La Paloma llenan Lavapiés y La Latina."};
+const CATS=["Todo","Historia","Arte","Música","Curioso"],MODES=[["auto","Automático"],["light","Claro"],["dark","Oscuro"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cur=null,cat="Todo",idx=0,pos=null,order=[];
-try{cat=localStorage.getItem("mc-cat")||"Todo"}catch(e){}
+const st={rad:1,cat:"Todo",mode:"light"};
+try{Object.assign(st,JSON.parse(localStorage.getItem("datazo")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("datazo",JSON.stringify(st))}catch(e){}};
+let cur=null,far=null,pos=null,order=[],idx=0;
+
+function applyMode(){const r=document.documentElement;r.classList.remove("auto","light","dark");r.classList.add(st.mode);
+ const dk=st.mode==="dark"||(st.mode==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
+ document.querySelector('meta[name=theme-color]').content=dk?"#101116":"#ffffff"}
+applyMode();
 
 const now=new Date();
-$("date").textContent=now.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("date").textContent=now.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
 const key=String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-const todayTxt=D[key]||M[now.getMonth()+1];
-if(todayTxt){$("today").textContent=todayTxt;$("todayBox").hidden=false}
+const tt=D[key]||M[now.getMonth()+1];if(tt){$("today").innerHTML="<b>Hoy:</b> "+esc(tt);$("today").hidden=false}
 
-function km(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function fmt(k){return k<1?Math.round(k*1000)+" m":k.toFixed(1).replace(".",",")+" km"}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const fmt=k=>k<1?Math.round(k*100)*10+" m":k.toFixed(1).replace(".",",")+" km";
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 
-function facts(){if(!cur)return[];const f=cur.f.filter(x=>cat==="Todo"||x[0]===cat);return f.length?f:cur.f}
-function show(){
- const f=facts();if(!f.length)return;
- const x=f[order[idx%order.length]%f.length];
- $("tag").textContent=x[0];$("tag").className="tag "+x[0];$("fact").textContent=x[1];
- $("count").textContent=(idx%f.length+1)+" de "+f.length+" datos aquí"+(cat!=="Todo"&&!cur.f.some(y=>y[0]===cat)?" · no hay de "+cat+", te enseño otros":"");
+function facts(){if(!cur)return[];const f=cur.f.filter(x=>st.cat==="Todo"||x[0]===st.cat);return f.length?f:cur.f}
+function bubble(cat,txt,empty,btn){
+ const b=$("bub");b.classList.toggle("empty",!!empty);b.style.animation="none";void b.offsetWidth;b.style.animation="";
+ b.innerHTML=`<span class="cat">${esc(cat)}</span><p class="txt">${esc(txt)}</p>`+(btn?`<button class="alt" id="alt">${esc(btn)}</button>`:"");
 }
-function setPlace(p,d){
- cur=p;idx=0;order=shuffle([...Array(facts().length).keys()]);
+function show(){
+ const f=facts();const x=f[order[idx%order.length]%f.length];
+ bubble(x[0],x[1]);$("next").disabled=false;$("next").textContent="Otro datazo";
+ const miss=st.cat!=="Todo"&&!cur.f.some(y=>y[0]===st.cat);
+ $("who").textContent=miss?"Aquí no tengo de "+st.cat.toLowerCase()+", te cuento otro":(idx%f.length+1)+" de "+f.length+" datazos aquí";
+}
+function setPlace(p,d,manual){
+ cur=p;far=null;idx=0;order=shuffle([...Array(facts().length).keys()]);
  $("place").textContent=p.n;
- $("pre").textContent=d==null?"Has elegido":d<0.4?"Estás en":"Lo más cerca de ti";
- $("dist").textContent=d==null?"":d<0.4?"":"a "+fmt(d);
+ $("lab").textContent=manual?"Has elegido":d<0.3?"Estás en":"Cerca de ti, a "+fmt(d);
  show();
 }
-function nearest(lat,lon){let b=null,bd=1e9;for(const p of P){const d=km(lat,lon,p.lat,p.lon);if(d<bd){bd=d;b=p}}return[b,bd]}
-
-function renderFilters(){$("filters").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
-function renderList(){
- const q=$("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
- let items=P.filter(p=>p.n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q));
- if(pos)items=items.map(p=>({p,d:km(pos[0],pos[1],p.lat,p.lon)})).sort((a,b)=>a.d-b.d);else items=items.map(p=>({p,d:null}));
- $("list").innerHTML=items.slice(0,q?20:6).map(({p,d})=>`<li><button data-n="${esc(p.n)}"><span>${esc(p.n)}</span><small>${d!=null?fmt(d):p.f.length+" datos"}</small></button></li>`).join("")||`<li style="padding:14px 4px;color:var(--mut)">No tengo ese sitio todavía.</li>`;
+function nearest(){let b=null,bd=1e9;for(const p of P){const d=km(pos[0],pos[1],p.lat,p.lon);if(d<bd){bd=d;b=p}}return[b,bd]}
+function evaluate(){
+ if(!pos)return;const[p,d]=nearest();
+ if(d<=st.rad){setPlace(p,d);return}
+ cur=null;far=[p,d];
+ $("lab").textContent="Ahora mismo";$("place").textContent="Sin datazos cerca";
+ bubble("Nada por aquí","No hay datazos a menos de "+fmt(st.rad)+". El más cercano es "+p.n+", a "+fmt(d)+".",true,"Contármelo igualmente");
+ $("who").textContent="Puedes ampliar el radio en Ajustes";$("next").disabled=true;
 }
 function locate(){
- $("pre").textContent="Buscando dónde estás…";
+ $("lab").textContent="Buscando dónde estás…";
  if(!navigator.geolocation){fail();return}
- navigator.geolocation.getCurrentPosition(g=>{
-  pos=[g.coords.latitude,g.coords.longitude];const[p,d]=nearest(pos[0],pos[1]);
-  if(d>25){$("note").textContent="Parece que no estás en Madrid. Elige un sitio de la lista.";setPlace(p,null);$("pre").textContent="Te propongo"}
-  else setPlace(p,d);
-  renderList();
- },fail,{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+ navigator.geolocation.getCurrentPosition(g=>{pos=[g.coords.latitude,g.coords.longitude];$("note").textContent="";evaluate();renderList();closeS("pickSheet")},fail,{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
 }
 function fail(){
- $("note").textContent="No he podido leer tu ubicación aquí. Elige un sitio en la lista; en una web normal (por ejemplo, GitHub Pages) el GPS funciona.";
- if(!cur){setPlace(P[0],null);$("pre").textContent="Empezamos por"}
+ $("note").textContent="No puedo leer tu ubicación aquí. Elige un sitio de la lista.";
+ if(!cur&&!far){$("lab").textContent="Sin ubicación";$("place").textContent="Elige un sitio";
+  bubble("Hola","Dime dónde estás y te suelto un datazo del sitio.",true,"Elegir sitio");$("who").textContent="";$("next").disabled=true}
 }
 
-$("next").addEventListener("click",()=>{idx++;if(idx%order.length===0)order=shuffle(order);show()});
-$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(cur.n+": "+$("fact").textContent);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="No se pudo"}setTimeout(()=>$("copy").textContent="Copiar",1500)});
-$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;try{localStorage.setItem("mc-cat",cat)}catch(e){}renderFilters();if(cur){idx=0;order=shuffle([...Array(facts().length).keys()]);show()}});
-$("list").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const p=P.find(x=>x.n===b.dataset.n);setPlace(p,pos?km(pos[0],pos[1],p.lat,p.lon):null);window.scrollTo({top:0,behavior:"smooth"})});
+function renderList(){
+ const q=norm($("q").value.trim());
+ let it=P.filter(p=>norm(p.n).includes(q)).map(p=>({p,d:pos?km(pos[0],pos[1],p.lat,p.lon):null}));
+ if(pos)it.sort((a,b)=>a.d-b.d);
+ $("list").innerHTML=it.map(({p,d})=>`<li><button data-n="${esc(p.n)}"><span>${esc(p.n)}</span><small>${d!=null?fmt(d):p.f.length+" datazos"}</small></button></li>`).join("")||`<li class="msg">Todavía no tengo ese sitio.</li>`;
+}
+function renderSet(){
+ $("rad").value=st.rad;$("radOut").textContent=fmt(+st.rad);
+ $("cats").innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===st.cat}">${c}</button>`).join("");
+ $("modes").innerHTML=MODES.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k===st.mode}">${l}</button>`).join("");
+}
+function openS(id){$(id).classList.add("on");if(id==="pickSheet")renderList()}
+function closeS(id){$(id).classList.remove("on")}
+
+$("next").addEventListener("click",()=>{if(!cur)return;idx++;if(idx%order.length===0)order=shuffle(order);show()});
+$("bub").addEventListener("click",e=>{if(e.target.id!=="alt")return;if(far)setPlace(far[0],far[1]);else openS("pickSheet")});
+$("openSet").addEventListener("click",()=>{renderSet();openS("setSheet")});
+$("openPick").addEventListener("click",()=>openS("pickSheet"));
+document.querySelectorAll(".sheet").forEach(s=>s.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeS(s.id)}));
+$("rad").addEventListener("input",e=>{st.rad=+e.target.value;$("radOut").textContent=fmt(st.rad);save()});
+$("rad").addEventListener("change",evaluate);
+$("cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;st.cat=b.dataset.c;save();renderSet();if(cur){idx=0;order=shuffle([...Array(facts().length).keys()]);show()}});
+$("modes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;st.mode=b.dataset.m;save();applyMode();renderSet()});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const p=P.find(x=>x.n===b.dataset.n);setPlace(p,null,true);closeS("pickSheet")});
 $("q").addEventListener("input",renderList);
 $("gps").addEventListener("click",locate);
-renderFilters();renderList();locate();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".sheet.on").forEach(s=>closeS(s.id))});
+document.addEventListener("gesturestart",e=>e.preventDefault());
+locate();
 }
 </script>
 </body>
