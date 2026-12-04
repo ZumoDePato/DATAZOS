@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madrid Curioso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: minimal, curious, local — a pocket companion while walking.
+   IDEA: the blue-and-white tiled street plaques of old Madrid.
+   PICTURE: the place you're in, set as a ceramic azulejo plaque.
+   COLOUR and TYPE: white, ink, cobalt tile blue, Madrid crimson accent; Archivo + Inter.
+   LAYOUT: one column, plaque on top, fact card, quiet controls below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1117);--ink:light-dark(#14161c,#eef0f4);--mut:light-dark(#5d6270,#a3a9b6);--line:light-dark(#e6e8ee,#262b36);--tile:#1f4fa8;--tile2:#173c82;--red:#c8102e;--card:light-dark(#f6f7fa,#161a23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.ttl{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-family:Archivo;font-weight:800;font-size:20px}.brand b{color:var(--red)}
+.date{color:var(--mut);font-size:14px}
+.plaque{position:relative;background:#fbfbf8;border-radius:14px;padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 30px -18px rgba(20,40,90,.55)}
+.plaque .in{border:3px solid var(--tile);border-radius:8px;padding:clamp(18px,5vw,30px) 18px;text-align:center;background:
+ linear-gradient(90deg,transparent 49.6%,rgba(31,79,168,.08) 49.6% 50.4%,transparent 50.4%),#fbfbf8;min-height:170px;display:grid;place-content:center;gap:8px}
+.plaque .pre{color:var(--tile);font-size:13px;font-weight:600}
+.plaque .ttl{color:var(--tile2);font-size:clamp(30px,8vw,48px)}
+.plaque .dist{color:var(--tile);font-size:14px}
+.plaque svg{position:absolute;width:26px;height:26px;top:16px}
+.plaque .l{left:16px}.plaque .r{right:16px;transform:scaleX(-1)}
+</style>
+<header class="top"><div class="brand">Madrid <b>Curioso</b></div><div class="date" id="date"></div></header>
+<section class="plaque" aria-live="polite">
+ <svg class="l" viewBox="0 0 26 26"><path d="M13 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8102e"/></svg>
+ <svg class="r" viewBox="0 0 26 26"><path d="M13 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8102e"/></svg>
+ <div class="in"><div class="pre" id="pre">Buscando dónde estás…</div><div class="ttl" id="place">Madrid</div><div class="dist" id="dist"></div></div>
+</section>
+
+<style>
+.fact{margin-top:18px;background:var(--card);border-radius:14px;padding:22px 20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--red);color:#fff}
+.tag.Historia{background:#7a4b1d}.tag.Arte{background:#7b2a7a}.tag.Música{background:var(--red)}.tag.Curioso{background:var(--tile)}.tag.Hoy{background:#0d7a5f}
+.fact p{font-size:18px;line-height:1.5;margin:12px 0 0}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1}
+.count{color:var(--mut);font-size:13px;margin-top:10px}
+.today{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+.today p{margin:8px 0 0}
+</style>
+<section class="fact" id="factBox">
+ <span class="tag" id="tag">Curioso</span>
+ <p id="fact">Activa la ubicación o elige un sitio para empezar.</p>
+ <div class="acts"><button class="btn pri" id="next">Otro dato</button><button class="btn" id="copy">Copiar</button></div>
+ <div class="count" id="count"></div>
+</section>
+<section class="today" id="todayBox" hidden><span class="tag Hoy">Hoy en Madrid</span><p id="today"></p></section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick{margin-top:22px}
+.pick h2{font-size:20px;margin-bottom:10px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.list{list-style:none;padding:0;margin:10px 0 0;border-top:1px solid var(--line)}
+.list button{width:100%;text-align:left;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:0 4px}
+.list small{color:var(--mut);white-space:nowrap}
+.note{color:var(--mut);font-size:13px;margin-top:18px}
+</style>
+<div class="filters" role="group" aria-label="Tipo de dato" id="filters"></div>
+<section class="pick">
+ <h2>¿Dónde estás?</h2>
+ <div class="row"><input id="q" type="search" placeholder="Busca un sitio: Sol, Retiro, Prado…" autocomplete="off"><button class="btn" id="gps" aria-label="Usar mi ubicación">📍</button></div>
+ <ul class="list" id="list"></ul>
+</section>
+<p class="note" id="note"></p>
+</div>
+
+<script>
+{
+const P=[
+{n:"Puerta del Sol",lat:40.4169,lon:-3.7035,f:[
+["Curioso","Frente a la Casa de Correos hay una placa en el suelo: el Kilómetro Cero. Desde ahí se miden las carreteras radiales de toda España."],
+["Música","«Un año más» de Mecano (1988) cuenta una Nochevieja aquí, con las uvas y el reloj. Medio país la sigue tarareando cada 31 de diciembre."],
+["Historia","El reloj de las campanadas lo regaló en 1866 José Rodríguez de Losada, un relojero leonés que triunfó en Londres. TVE retransmite sus campanadas desde 1962."],
+["Arte","La estatua del Oso y el Madroño es de Antonio Navarro Santafé y se colocó en 1967. Es el símbolo de la ciudad desde la Edad Media."],
+["Curioso","El cartel luminoso de Tío Pepe brilla en Sol desde 1935. En 2014 cambió de edificio y está protegido como parte del paisaje de la plaza."]]},
+{n:"Plaza Mayor",lat:40.4155,lon:-3.7074,f:[
+["Historia","Se terminó en 1619 según el proyecto de Juan Gómez de Mora. Aquí hubo corridas de toros, autos de fe, ejecuciones y canonizaciones."],
+["Historia","Ardió tres veces (1631, 1672 y 1790). Tras el último incendio, Juan de Villanueva la reconstruyó y la cerró con los arcos que ves hoy."],
+["Curioso","El caballo de Felipe III tenía la boca abierta y dentro morían pájaros atrapados. En 1931 alguien le metió un petardo y salieron cientos de huesos de gorrión. Luego se la cerraron."],
+["Arte","Los murales de la Casa de la Panadería, con figuras mitológicas, son de Carlos Franco y se pintaron en 1992."]]},
+{n:"Palacio Real",lat:40.4180,lon:-3.7143,f:[
+["Historia","Se levantó sobre el antiguo Alcázar, que ardió en Nochebuena de 1734. Felipe V quiso algo de piedra para que no volviera a quemarse."],
+["Música","Guarda el Cuarteto Palatino: dos violines, una viola y un violonchelo de Stradivarius decorados. Es el único cuarteto decorado del maestro que se conserva completo."],
+["Curioso","Tiene más de 3.000 salas y unos 135.000 m²: es el palacio real más grande de Europa occidental. Pero el rey no vive aquí, vive en la Zarzuela."]]},
+{n:"Teatro Real y Plaza de Oriente",lat:40.4184,lon:-3.7110,f:[
+["Música","El Teatro Real se inauguró en 1850 con Isabel II. En 1925 cerró por daños en la estructura y no volvió a ser teatro de ópera hasta 1997."],
+["Arte","La estatua de Felipe IV, de Pietro Tacca, fue de las primeras ecuestres con el caballo encabritado sobre las patas traseras. Se dice que Galileo ayudó: parte trasera maciza, delantera hueca."],
+["Curioso","Las estatuas de reyes que rodean la plaza se hicieron para la cornisa del Palacio Real, pero acabaron en el suelo. Según la leyenda, porque a la reina le dio miedo que se cayeran."]]},
+{n:"Templo de Debod",lat:40.4240,lon:-3.7177,f:[
+["Historia","Es un templo egipcio de hace más de 2.000 años. Egipto lo regaló a España por ayudar a salvar los templos de Nubia de las aguas de la presa de Asuán."],
+["Curioso","Llegó desmontado en cientos de bloques y se abrió al público en 1972. Es de los pocos templos egipcios que puedes ver fuera de Egipto, y gratis."]]},
+{n:"Gran Vía",lat:40.4200,lon:-3.7050,f:[
+["Música","Antes de existir ya tenía canción: la zarzuela «La Gran Vía» (1886), de Chueca y Valverde, se burlaba de un proyecto que tardó más de 20 años en empezar."],
+["Historia","Las obras arrancaron en 1910 y para abrirla se derribaron más de 300 casas y desaparecieron varias calles enteras."],
+["Curioso","El edificio de Telefónica (1929) fue el primer rascacielos de Madrid. En la Guerra Civil lo usaban como observatorio y era blanco de la artillería."]]},
+{n:"Museo del Prado",lat:40.4138,lon:-3.6921,f:[
+["Música","En el infierno de «El jardín de las delicias» del Bosco hay una partitura pintada en el trasero de un condenado. En 2014 alguien la transcribió y se hizo viral como «la canción del culo»."],
+["Arte","Las Pinturas Negras de Goya estaban pintadas en las paredes de su casa, la Quinta del Sordo. Las arrancaron y pasaron a lienzo en el siglo XIX."],
+["Historia","Abrió el 19 de noviembre de 1819. El edificio de Juan de Villanueva se pensó en origen como gabinete de Ciencias Naturales."]]},
+{n:"Parque del Retiro",lat:40.4153,lon:-3.6844,f:[
+["Arte","La Fuente del Ángel Caído, de Ricardo Bellver, es una de las pocas estatuas públicas dedicadas al diablo. Se dice que está a 666 metros sobre el nivel del mar."],
+["Historia","El Palacio de Cristal se construyó en 1887 como invernadero para la Exposición de Filipinas."],
+["Música","En primavera y verano, la Banda Sinfónica Municipal da conciertos gratis en el templete de música del parque."],
+["Curioso","Junto a la Puerta de Felipe IV vive el ahuehuete, el árbol más antiguo de Madrid: tiene unos 400 años."]]},
+{n:"Cibeles",lat:40.4193,lon:-3.6931,f:[
+["Arte","La fuente la diseñó Ventura Rodríguez en tiempos de Carlos III (1782). Al principio la usaban los aguadores para llenar cántaros."],
+["Curioso","El Palacio de Comunicaciones, que fue la central de Correos, es ahora el Ayuntamiento y tiene un mirador con vistas de toda la plaza."]]},
+{n:"Puerta de Alcalá",lat:40.4200,lon:-3.6887,f:[
+["Música","Ana Belén y Víctor Manuel la convirtieron en himno en 1986 con «La puerta de Alcalá»: «ahí está, viendo pasar el tiempo»."],
+["Historia","La encargó Carlos III a Sabatini y se terminó en 1778, más de 50 años antes que el Arco del Triunfo de París."],
+["Curioso","Sus dos fachadas no son iguales: la que mira a la ciudad y la que mira hacia fuera tienen decoración distinta."]]},
+{n:"Barrio de las Letras",lat:40.4140,lon:-3.6985,f:[
+["Historia","Aquí vivieron a pocos pasos Cervantes, Lope de Vega, Quevedo y Góngora, y se odiaban con ganas. Cervantes está enterrado en el convento de las Trinitarias."],
+["Música","En la Plaza del Ángel está el Café Central, uno de los clubes de jazz más conocidos de Europa, con música en directo cada noche desde los años 80."],
+["Curioso","Mira al suelo de la calle Huertas: hay frases de clásicos del Siglo de Oro escritas en letras de bronce."]]},
+{n:"Malasaña",lat:40.4275,lon:-3.7036,f:[
+["Historia","El barrio se llama así por Manuela Malasaña, una joven costurera que murió durante el levantamiento del 2 de mayo de 1808."],
+["Música","En sus bares nació gran parte de la Movida madrileña a finales de los 70 y en los 80."],
+["Curioso","El arco de la Plaza del Dos de Mayo es lo que queda del Parque de Artillería de Monteleón, donde resistieron Daoíz y Velarde."]]},
+{n:"El Rastro y La Latina",lat:40.4087,lon:-3.7075,f:[
+["Curioso","El nombre «Rastro» viene del rastro de sangre que dejaban las reses al arrastrarlas desde los mataderos cuesta abajo por la Ribera de Curtidores."],
+["Historia","Botín, en la calle Cuchilleros, figura en el Guinness como el restaurante más antiguo del mundo en activo: abrió en 1725."],
+["Curioso","Cuenta la leyenda que Goya trabajó de joven fregando platos en Botín."]]},
+{n:"Lavapiés y Reina Sofía",lat:40.4080,lon:-3.6945,f:[
+["Arte","El Guernica llegó a España en 1981, ya en democracia, y desde 1992 está en el Reina Sofía."],
+["Historia","El Reina Sofía fue el Hospital General de San Carlos, del siglo XVIII, con proyecto de Sabatini."],
+["Música","Muy cerca, en la calle Doctor Mata, está el Real Conservatorio Superior de Música, fundado en 1830 por la reina María Cristina."]]},
+{n:"Las Ventas",lat:40.4321,lon:-3.6633,f:[
+["Música","Los Beatles tocaron aquí el 2 de julio de 1965. Fue su único concierto en Madrid y la plaza no se llenó."],
+["Historia","Es una de las plazas de toros más grandes del mundo y su estilo es neomudéjar, con ladrillo y azulejo."]]},
+{n:"Palacio de Cristal y Velázquez",lat:40.4118,lon:-3.6822,f:[
+["Arte","El Palacio de Cristal, de Ricardo Velázquez Bosco, hoy expone arte contemporáneo del Reina Sofía, gratis."],
+["Curioso","Tiene delante un estanque con cipreses de los pantanos que parecen salir directamente del agua."]]},
+{n:"Catedral de la Almudena",lat:40.4157,lon:-3.7146,f:[
+["Historia","Tardó 110 años en hacerse: empezó en 1883 y la consagró Juan Pablo II en 1993."],
+["Arte","Por fuera es neoclásica, pero por dentro es neogótica y tiene un techo pintado con colores muy vivos, nada típico de una catedral."]]},
+{n:"Mercado de San Miguel",lat:40.4154,lon:-3.7090,f:[
+["Arte","Su estructura de hierro y cristal es de 1916, de Alfonso Dubé y Díez. Es el único mercado de hierro de esa época que queda en Madrid."]]},
+{n:"San Ginés",lat:40.4170,lon:-3.7070,f:[
+["Historia","En la iglesia de San Ginés bautizaron a Francisco de Quevedo en 1580."],
+["Curioso","La chocolatería de detrás abre desde 1894 y fue durante años el sitio de la gente que salía del teatro o de la fiesta de madrugada."]]},
+{n:"Plaza de España",lat:40.4233,lon:-3.7123,f:[
+["Arte","El monumento a Cervantes, con Don Quijote y Sancho Panza, se empezó en 1925 y no se terminó del todo hasta 1957."],
+["Curioso","El Edificio España (1953) fue durante unos años el más alto de España."]]},
+{n:"Estación de Chamberí",lat:40.4335,lon:-3.7026,f:[
+["Historia","El Metro de Madrid se inauguró el 17 de octubre de 1919, con Alfonso XIII, entre Sol y Cuatro Caminos."],
+["Curioso","Chamberí es una estación fantasma: cerró en 1966 y hoy es un museo, Andén 0, con los anuncios de azulejo originales."]]},
+{n:"Atocha",lat:40.4066,lon:-3.6897,f:[
+["Curioso","Dentro de la antigua estación hay un jardín tropical con más de 7.000 plantas. Se hizo en 1992 al reformar la estación Rafael Moneo."],
+["Historia","La gran marquesina de hierro de 1892 es de Alberto de Palacio, el mismo que diseñó el Puente Colgante de Bizkaia."]]},
+{n:"Teatro de la Zarzuela",lat:40.4174,lon:-3.6966,f:[
+["Música","Abrió en 1856 y es la casa del género chico madrileño. Su fachada imita a la Scala de Milán, en pequeño."]]},
+{n:"Santiago Bernabéu",lat:40.4531,lon:-3.6883,f:[
+["Historia","Se inauguró en 1947 como Nuevo Estadio Chamartín. En 1955 tomó el nombre de Santiago Bernabéu, el presidente que lo impulsó."]]},
+{n:"Matadero",lat:40.3919,lon:-3.6977,f:[
+["Historia","Fue el matadero y mercado de ganados de Madrid desde 1911 hasta 1996. Ahora es un centro cultural con naves de arte, cine y teatro."]]}
+];
+const D={"01-06":"Día de Reyes: la Cabalgata recorre el centro la tarde antes, el 5 de enero.","05-02":"Tal día como hoy, en 1808, Madrid se levantó contra las tropas de Napoleón. Por eso es fiesta en la Comunidad.","05-15":"San Isidro, patrón de Madrid: chulapos, rosquillas y verbena en la pradera junto al Manzanares.","07-02":"El 2 de julio de 1965 los Beatles tocaron en Las Ventas, su único concierto en Madrid.","08-15":"La Virgen de la Paloma: la verbena más castiza de agosto, en La Latina.","10-17":"El 17 de octubre de 1919 se inauguró el Metro de Madrid, entre Sol y Cuatro Caminos.","11-09":"La Almudena, patrona de Madrid: hay misa en la Plaza Mayor y es fiesta en la ciudad.","11-19":"El 19 de noviembre de 1819 abrió sus puertas el Museo del Prado.","12-24":"En Nochebuena de 1734 ardió el Alcázar. Sobre sus restos se construyó el Palacio Real.","12-31":"Esta noche, campanadas en el reloj de la Casa de Correos, en Sol. Se televisan desde 1962."};
+const M={12:"En diciembre la Plaza Mayor monta su mercado de Navidad, una tradición que viene del siglo XIX.",1:"En enero el roscón sigue en los escaparates hasta que pasan los Reyes.",5:"Mayo es el mes de San Isidro: chotis, chulapos y verbenas por toda la ciudad.",8:"En agosto, las verbenas de San Cayetano, San Lorenzo y La Paloma llenan Lavapiés y La Latina."};
+const CATS=["Todo","Historia","Arte","Música","Curioso"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur=null,cat="Todo",idx=0,pos=null,order=[];
+try{cat=localStorage.getItem("mc-cat")||"Todo"}catch(e){}
+
+const now=new Date();
+$("date").textContent=now.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const key=String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+const todayTxt=D[key]||M[now.getMonth()+1];
+if(todayTxt){$("today").textContent=todayTxt;$("todayBox").hidden=false}
+
+function km(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function fmt(k){return k<1?Math.round(k*1000)+" m":k.toFixed(1).replace(".",",")+" km"}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function facts(){if(!cur)return[];const f=cur.f.filter(x=>cat==="Todo"||x[0]===cat);return f.length?f:cur.f}
+function show(){
+ const f=facts();if(!f.length)return;
+ const x=f[order[idx%order.length]%f.length];
+ $("tag").textContent=x[0];$("tag").className="tag "+x[0];$("fact").textContent=x[1];
+ $("count").textContent=(idx%f.length+1)+" de "+f.length+" datos aquí"+(cat!=="Todo"&&!cur.f.some(y=>y[0]===cat)?" · no hay de "+cat+", te enseño otros":"");
+}
+function setPlace(p,d){
+ cur=p;idx=0;order=shuffle([...Array(facts().length).keys()]);
+ $("place").textContent=p.n;
+ $("pre").textContent=d==null?"Has elegido":d<0.4?"Estás en":"Lo más cerca de ti";
+ $("dist").textContent=d==null?"":d<0.4?"":"a "+fmt(d);
+ show();
+}
+function nearest(lat,lon){let b=null,bd=1e9;for(const p of P){const d=km(lat,lon,p.lat,p.lon);if(d<bd){bd=d;b=p}}return[b,bd]}
+
+function renderFilters(){$("filters").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function renderList(){
+ const q=$("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ let items=P.filter(p=>p.n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(q));
+ if(pos)items=items.map(p=>({p,d:km(pos[0],pos[1],p.lat,p.lon)})).sort((a,b)=>a.d-b.d);else items=items.map(p=>({p,d:null}));
+ $("list").innerHTML=items.slice(0,q?20:6).map(({p,d})=>`<li><button data-n="${esc(p.n)}"><span>${esc(p.n)}</span><small>${d!=null?fmt(d):p.f.length+" datos"}</small></button></li>`).join("")||`<li style="padding:14px 4px;color:var(--mut)">No tengo ese sitio todavía.</li>`;
+}
+function locate(){
+ $("pre").textContent="Buscando dónde estás…";
+ if(!navigator.geolocation){fail();return}
+ navigator.geolocation.getCurrentPosition(g=>{
+  pos=[g.coords.latitude,g.coords.longitude];const[p,d]=nearest(pos[0],pos[1]);
+  if(d>25){$("note").textContent="Parece que no estás en Madrid. Elige un sitio de la lista.";setPlace(p,null);$("pre").textContent="Te propongo"}
+  else setPlace(p,d);
+  renderList();
+ },fail,{enableHighAccuracy:true,timeout:9000,maximumAge:60000});
+}
+function fail(){
+ $("note").textContent="No he podido leer tu ubicación aquí. Elige un sitio en la lista; en una web normal (por ejemplo, GitHub Pages) el GPS funciona.";
+ if(!cur){setPlace(P[0],null);$("pre").textContent="Empezamos por"}
+}
+
+$("next").addEventListener("click",()=>{idx++;if(idx%order.length===0)order=shuffle(order);show()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(cur.n+": "+$("fact").textContent);$("copy").textContent="Copiado"}catch(e){$("copy").textContent="No se pudo"}setTimeout(()=>$("copy").textContent="Copiar",1500)});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cat=b.dataset.c;try{localStorage.setItem("mc-cat",cat)}catch(e){}renderFilters();if(cur){idx=0;order=shuffle([...Array(facts().length).keys()]);show()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const p=P.find(x=>x.n===b.dataset.n);setPlace(p,pos?km(pos[0],pos[1],p.lat,p.lon):null);window.scrollTo({top:0,behavior:"smooth"})});
+$("q").addEventListener("input",renderList);
+$("gps").addEventListener("click",locate);
+renderFilters();renderList();locate();
+}
+</script>
+</body>
+</html>
